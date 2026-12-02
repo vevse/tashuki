@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tashuki Watch — Yeni Nesil Deneyim</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Siyah & Mor Stil ve Animasyonlar */
+        body {
+            background-color: #040307;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Sinematik Siyah & Mor Arka Plan Fotoğrafı ve Yumuşak Geçişler */
+        .hero-bg-image {
+            background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: hue-rotate(15deg) brightness(0.45) contrast(1.15);
+        }
+
+        .hero-bg-overlay {
+            background: 
+                radial-gradient(circle at 50% 42%, rgba(147, 51, 234, 0.22) 0%, rgba(4, 3, 7, 0.78) 55%, #040307 100%),
+                linear-gradient(to bottom, rgba(4, 3, 7, 0.55) 0%, rgba(4, 3, 7, 0.85) 75%, #040307 100%);
+        }
+
+        /* Ana İndirme Butonu (Mor Gradyan & Parlama Efekti) */
+        .btn-purple {
+            position: relative;
+            background: linear-gradient(135deg, #6b21a8 0%, #9333ea 50%, #a855f7 100%);
+            color: #ffffff;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 35px -5px rgba(147, 51, 234, 0.45);
+        }
+
+        .btn-purple::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.65s ease;
+        }
+
+        .btn-purple:hover::before {
+            left: 100%;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 15px 45px rgba(168, 85, 247, 0.65);
+        }
+
+        .btn-purple:active {
+            transform: scale(0.98);
+        }
+
+        /* Çerçevesiz, Arka Planla Bütünleşen Logo Efekti */
+        .seamless-logo {
+            mix-blend-mode: lighten;
+            filter: drop-shadow(0 0 28px rgba(168, 85, 247, 0.55));
+            transition: filter 0.4s ease, transform 0.4s ease;
+        }
+
+        .seamless-logo:hover {
+            filter: drop-shadow(0 0 42px rgba(192, 132, 252, 0.85));
+            transform: scale(1.03);
+        }
+
+        /* Mor Cam Kart Efekti (Alt Bölümler İçin) */
+        .purple-glass-card {
+            background: rgba(12, 8, 22, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(168, 85, 247, 0.14);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .purple-glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(18, 11, 32, 0.82);
+            box-shadow: 0 20px 50px rgba(147, 51, 234, 0.25), inset 0 0 0 1px rgba(168, 85, 247, 0.4);
+        }
+
+        /* Sayı Değişim Animasyonu */
+        .counter-flip {
+            display: inline-block;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .counter-updating {
+            transform: translateY(-4px);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- Sinematik Siyah-Mor Arka Plan Fotoğrafı, Ortam Işığı ve Parçacıklar -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 hero-bg-image scale-105 transition-transform duration-1000"></div>
+        <div class="absolute inset-0 hero-bg-overlay"></div>
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-purple-600/20 blur-[150px] animate-pulse-slow"></div>
+    </div>
+    <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Üst Navigasyon (Özellikler, Performans, İndir Butonları ve Sağ Üst Sayaç) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-black/35 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Sol Minimal Marka Adı -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="https://github.com/user-attachments/assets/1aee4c90-ed4b-4c75-a90d-a4071c71661e" 
+                     alt="Tashuki Watch" 
+                     onerror="this.style.display='none';"
+                     class="h-9 sm:h-10 w-auto object-contain seamless-logo">
+                <span class="font-bold text-base sm:text-lg tracking-tight text-white/90 group-hover:text-white transition-colors">
+                    Tashuki Watch
+                </span>
+            </a>
+
+            <!-- Orta Navigasyon Bağlantıları -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                <a href="#ozellikler" class="hover:text-purple-400 transition-colors">Özellikler</a>
+                <a href="#performans" class="hover:text-purple-400 transition-colors">Performans</a>
+                <a href="#indir" class="hover:text-purple-400 transition-colors">İndir</a>
+            </nav>
+
+            <!-- Sağ Üst Dinamik Online Sayaç (1000 - 4000 Arası) -->
+            <div class="flex items-center">
+                <div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/55 backdrop-blur-xl shadow-[0_0_25px_rgba(147,51,234,0.22)]">
+                    <!-- Yanıp Sönen Canlı Mor Nokta -->
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-500 shadow-[0_0_10px_#a855f7]"></span>
+                    </span>
+                    
+                    <!-- Dinamik Sayı -->
+                    <div class="font-mono text-xs sm:text-sm font-semibold tracking-tight text-white flex items-center gap-1.5">
+                        <span id="onlineCounter" class="counter-flip tabular-nums text-purple-100">2.480</span>
+                        <span class="text-purple-300/75 font-normal hidden sm:inline">kişi izliyor</span>
+                        <span class="text-purple-300/75 font-normal sm:hidden">online</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Ultra-Minimal Merkez Hero Alanı (Sadece Logo, Başlık ve Buton) -->
+    <main class="relative z-10 flex-1 flex flex-col">
+        <section id="indir" class="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20">
+            <div class="max-w-3xl mx-auto text-center flex flex-col items-center justify-center">
+                
+                <!-- Çerçevesiz, Sınırsız, Yüzen Tashuki Watch Logosu -->
+                <div class="mb-6 sm:mb-8 animate-float">
+                    <img src="https://github.com/user-attachments/assets/1aee4c90-ed4b-4c75-a90d-a4071c71661e" 
+                         alt="Tashuki Watch Logo" 
+                         onerror="this.style.display='none'; document.getElementById('fallbackHeroLogo').classList.remove('hidden');"
+                         class="h-32 sm:h-44 md:h-52 w-auto object-contain seamless-logo select-none">
+                    
+                    <!-- Yedek Görsel (Yüklenemezse) -->
+                    <div id="fallbackHeroLogo" class="hidden text-6xl font-black tracking-tighter text-purple-400 drop-shadow-[0_0_25px_rgba(168,85,247,0.6)]">
+                        TW
+                    </div>
+                </div>
+
+                <!-- Sadece Ana Başlık: Tashuki Watch -->
+                <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-purple-300 leading-none mb-10 sm:mb-12 drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+                    Tashuki Watch
+                </h1>
+
+                <!-- Tek Ana Buton: Get Tashuki Watch -->
+                <div class="flex items-center justify-center">
+                    <!-- 
+                        NOT: Kendi barındırdığınız dosyanın indirme bağlantısını aşağıdaki JavaScript 
+                        bölümündeki 'DOWNLOAD_URL' değişkenine ekleyebilirsiniz.
+                    -->
+                    <a id="downloadBtn" 
+                       href="#download-placeholder" 
+                       onclick="handleDownloadClick(event)"
+                       class="btn-purple px-10 py-4.5 sm:px-12 sm:py-5 rounded-full font-bold text-base sm:text-lg tracking-tight flex items-center justify-center gap-3 cursor-pointer group">
+                        <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Get Tashuki Watch</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Özellikler Bölümü -->
+        <section id="ozellikler" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400 block mb-3">Mimari & Yetenekler</span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">Öne Çıkan Özellikler</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Özellik 1 -->
+                    <div class="purple-glass-card rounded-3xl p-8">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-400 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Anlık Tepki Süresi</h3>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Optimize edilmiş çekirdek yapısı sayesinde sıfır gecikme ile akıcı ve kesintisiz bir kullanım deneyimi sunar.
+                        </p>
+                    </div>
+
+                    <!-- Özellik 2 -->
+                    <div class="purple-glass-card rounded-3xl p-8">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-400 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Gelişmiş Koruma</h3>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Uçtan uca şifrelenmiş veri akışı ve izole çalışma ortamı ile sistem kaynaklarınızı ve gizliliğinizi güvende tutar.
+                        </p>
+                    </div>
+
+                    <!-- Özellik 3 -->
+                    <div class="purple-glass-card rounded-3xl p-8">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-400 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Tam Özelleştirme</h3>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Kişiselleştirilebilir arayüz modülleri ve akıllı kısayol motoru ile kontrolü tamamen elinize alın.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performans Bölümü -->
+        <section id="performans" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="purple-glass-card rounded-3xl p-8 sm:p-14 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-purple-600/20 blur-[90px] pointer-events-none"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-[0.25em] text-purple-400 block mb-3">Yüksek Verimlilik</span>
+                            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
+                                Maksimum Performans, Minimum Kaynak
+                            </h2>
+                            <p class="text-sm sm:text-base text-neutral-400 leading-relaxed mb-8">
+                                Arka planda sessizce çalışan hafif motoru sayesinde işlemci ve bellek tüketimini en alt seviyede tutarken tam güçte çalışmaya devam eder.
+                            </p>
+                            <a href="#indir" onclick="handleDownloadClick(event)" class="inline-flex items-center gap-2 text-sm font-bold text-purple-300 hover:text-white transition-colors group">
+                                <span>Hemen İndir</span>
+                                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-6 rounded-2xl bg-black/50 text-center">
+                                <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-purple-400 mb-1">0.4ms</div>
+                                <div class="font-mono text-xs text-neutral-400">Gecikme Süresi</div>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-black/50 text-center">
+                                <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-purple-400 mb-1">%99.9</div>
+                                <div class="font-mono text-xs text-neutral-400">Çalışma Süresi</div>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-black/50 text-center">
+                                <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-purple-400 mb-1">&lt;25MB</div>
+                                <div class="font-mono text-xs text-neutral-400">Bellek Kullanımı</div>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-black/50 text-center">
+                                <div class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-purple-400 mb-1">60+ FPS</div>
+                                <div class="font-mono text-xs text-neutral-400">Akıcı Arayüz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Alt Bilgi -->
+    <footer class="relative z-10 py-10 px-4 text-center">
+        <div class="flex items-center justify-center gap-2.5 mb-3">
+            <img src="https://github.com/user-attachments/assets/1aee4c90-ed4b-4c75-a90d-a4071c71661e" 
+                 alt="Tashuki Watch" 
+                 onerror="this.style.display='none';"
+                 class="h-6 w-auto object-contain seamless-logo">
+            <span class="font-bold text-sm text-white/80">Tashuki Watch</span>
+        </div>
+        <p class="text-xs text-purple-300/40 font-mono">
+            © 2026 TASHUKI WATCH
+        </p>
+    </footer>
+
+    <!-- İndirme Bilgilendirme Modalı -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="relative w-full max-w-md rounded-3xl bg-[#0b0714]/95 p-7 shadow-[0_0_60px_rgba(147,51,234,0.3)] transform transition-all scale-95 opacity-0" id="modalContent">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-purple-800 text-white flex items-center justify-center shadow-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg">Tashuki Watch</h4>
+                        <p class="font-mono text-xs text-purple-400">İndirme Bağlantısı</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-2 rounded-full text-neutral-400 hover:text-white hover:bg-purple-500/15 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-sm text-neutral-300 leading-relaxed mb-5">
+                Kendi sunucunuza yüklediğiniz kurulum dosyasının bağlantısını kod içerisindeki <code class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200 font-mono text-xs">DOWNLOAD_URL</code> değişkenine ekleyerek butonu aktif hale getirebilirsiniz.
+            </p>
+
+            <div class="p-3.5 rounded-2xl bg-black/60 font-mono text-xs text-purple-300/80 mb-6 break-all">
+                const DOWNLOAD_URL = <span class="text-white">"BURAYA_DOSYA_LINKINI_EKLEYIN"</span>;
+            </div>
+
+            <button onclick="closeModal()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-purple-600 to-purple-500 text-white font-bold text-sm hover:from-purple-500 hover:to-purple-400 transition-all shadow-lg">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Mantığı -->
+    <script>
+        /**
+         * 1. İNDİRME BAĞLANTISI AYARI
+         * Kendi sunucunuzda barındırdığınız dosyanın doğrudan URL'sini aşağıya yazın.
+         */
+        const DOWNLOAD_URL = "https://vevse.github.io/tashuki/ ";
+
+        function handleDownloadClick(event) {
+            if (DOWNLOAD_URL && DOWNLOAD_URL.trim() !== "") {
+                window.location.href = DOWNLOAD_URL;
+            } else {
+                event.preventDefault();
+                openModal();
+            }
+        }
+
+        // Modal Açma / Kapatma İşlemleri
+        const modal = document.getElementById('downloadModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        /**
+         * 2. SAĞ ÜST DİNAMİK ÇEVRİMİÇİ İZLEYİCİ SAYACI
+         * Kural: Asla 1000'in altına düşmez, asla 4000'in üstüne çıkmaz.
+         */
+        const counterEl = document.getElementById('onlineCounter');
+        const MIN_USERS = 1000;
+        const MAX_USERS = 4000;
+        
+        let currentUsers = Math.floor(Math.random() * (3200 - 1500 + 1)) + 1500;
+        counterEl.textContent = currentUsers.toLocaleString('tr-TR');
+
+        function updateOnlineCounter() {
+            const delta = Math.floor(Math.random() * 181) - 85;
+            let nextUsers = currentUsers + delta;
+
+            if (nextUsers < MIN_USERS) {
+                nextUsers = MIN_USERS + Math.floor(Math.random() * 60);
+            } else if (nextUsers > MAX_USERS) {
+                nextUsers = MAX_USERS - Math.floor(Math.random() * 60);
+            }
+
+            currentUsers = nextUsers;
+
+            counterEl.classList.add('counter-updating');
+            setTimeout(() => {
+                counterEl.textContent = currentUsers.toLocaleString('tr-TR');
+                counterEl.classList.remove('counter-updating');
+            }, 200);
+
+            const nextInterval = Math.floor(Math.random() * 2300) + 2200;
+            setTimeout(updateOnlineCounter, nextInterval);
+        }
+
+        setTimeout(updateOnlineCounter, 2500);
+
+        /**
+         * 3. ARKA PLAN MOR PARÇACIK ANİMASYONU
+         */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.speedY = (Math.random() - 0.5) * 0.35;
+                this.alpha = Math.random() * 0.65 + 0.15;
+                this.isPurple = Math.random() > 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.isPurple 
+                    ? `rgba(168, 85, 247, ${this.alpha})` 
+                    : `rgba(255, 255, 255, ${this.alpha * 0.5})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 20), 65);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
